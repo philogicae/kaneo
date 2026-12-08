@@ -1,9 +1,35 @@
+## [1.8.0] - 2026-12-08
+
+### 🚀 Features
+
+- Port the upstream 2.50 changes that fit the fork: log time from task details through the existing time-entry API, filter tasks by start date and date ranges, point a Telegram integration at a custom Bot API server, and keep app links such as `obsidian://` as task resources.
+- Read the GitHub App keys and client secrets, Turnstile, the notification encryption key and the SMTP password from `_FILE` variables so secrets can be mounted as files.
+
+### 🩹 Fixes
+
+- Quarantine ambiguous owner roles: a padded `owner` token no longer grants ownership, only workspace owners can invite owners, and legacy padded owner invitations need an owner's review on accept or resend.
+- Reject commas, control characters, padding and names over 64 characters in custom workspace role names, in the API and in the roles editor.
+- Send notification deliveries in the recipient's language, preserve issue close reasons when syncing task state, refetch both relation ends after a relation change, resolve parent links against the parent's project, remount task details when the task changes, and preserve auth-page queries during sign-out.
+- Close single-choice create-task pickers after a selection, close the image preview on a click beside a small image, and style blockquotes in the comment editor and create-task dialog.
+- Keep board drag and drop stable: the dragged card is no longer a collision candidate, post-drop drag-over frames are ignored, and `SortableContext` keeps stable item and data references, so a cross-column drop no longer loops React updates.
+- Translate the onboarding workspace step (create, description, success and redirect copy) in every locale.
+
+### 🧹 Refactor
+
+- Share the date-condition parser and `taskMatchesFilters` across the board, list, calendar and gantt filters, and route every per-task relation invalidation through `invalidateTaskRelations`.
+- Widen octokit repository ids to numbers at the two GitHub integration boundaries.
+
+### ⚙️ Tooling
+
+- Update dependencies to their latest stable releases: Better Auth 1.7.30, Vite+ 1.9.0 (Vite+ core 8.4.0), Vitest 5.1.2, i18next 27, react-i18next 18, framer-motion 15, jsdom 31, croner 11, `@hookform/resolvers` 7 and the remaining minors and patches. Hono stays on the 4.13 line while the ecosystem moves to 5.
+- Run the web dev server through vite-plus and resolve the TanStack Router plugin against Babel 7 separately from the Babel 8 toolchain.
+
 ## [1.7.0] - 2026-11-06
 
 ### 🩹 Fixes
 
 - Unblock the web typecheck on the native TypeScript checker: pin `apps/web` to 7.1.0-beta for the upstream relation-expansion fix (microsoft/TypeScript#64423), type the schedule views with `Task`, and keep the projected occurrence `sourceTaskId` discriminant behind an explicit guard.
-- Bump pnpm 12.16.1→12.18.0 in the package metadata, CI, Dockerfile and lockfile.
+- Bump pnpm 12.16.1→12.26.0 in the package metadata, CI, Dockerfile and lockfile.
 
 ## [1.6.0] - 2026-11-02
 

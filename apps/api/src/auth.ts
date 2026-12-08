@@ -76,6 +76,12 @@ import { assertGuestRegistrationAllowed } from "./utils/registration-policy";
 import { trackPasswordResetDelivery } from "./utils/password-reset-delivery";
 import { queueSignInEmail } from "./utils/sign-in-email-tasks";
 import { authCaptchaPaths, verifyTurnstile } from "./utils/verify-turnstile";
+import { assertOwnerInvitationResendAllowed } from "./utils/assert-owner-invitation-resend-allowed";
+import { checkWorkspaceRoleName } from "./utils/check-workspace-role-name";
+import { assertInvitationOwnerAllowed } from "./workspace-members/assert-invitation-owner-allowed";
+import { assertNativeOwnerRoleSafe } from "./workspace-members/assert-native-owner-role-safe";
+import { assertStoredOwnerRoleSafe } from "./workspace-members/assert-stored-owner-role-safe";
+import { normalizeInvitationRole } from "./workspace-members/normalize-invitation-role";
 
 config();
 
@@ -539,6 +545,9 @@ export const auth = betterAuth({
             ownerId: user.id,
           });
         },
+        beforeAcceptInvitation: async ({ invitation }) => {
+          assertStoredOwnerRoleSafe(invitation.role);
+        },
         // Scope-bundle invitations carry their workspace/project/team intent in
         // first-party child tables; acceptance turns that intent into live
         // memberships and direct grants. Best-effort: a failure here must not
@@ -833,6 +842,83 @@ export const auth = betterAuth({
       // ownership rules have to run before Better Auth deletes the user.
       if (ctx.path === "/admin/remove-user") {
         await prepareAdminUserRemoval(ctx);
+      }
+
+      if (
+        ctx.path === "/organization/create-role" &&
+        typeof ctx.body?.role === "string"
+      ) {
+        const check = checkWorkspaceRoleName(ctx.body.role);
+        if (!check.ok) {
+          throw new APIError("BAD_REQUEST", {
+            code: "INVALID_ROLE_NAME",
+            message: check.reason,
+          });
+        }
+      }
+      if (
+        ctx.path === "/organization/update-role" &&
+        typeof ctx.body?.data?.roleName === "string"
+      ) {
+        const check = checkWorkspaceRoleName(ctx.body.data.roleName);
+        if (!check.ok) {
+          throw new APIError("BAD_REQUEST", {
+            code: "INVALID_ROLE_NAME",
+            message: check.reason,
+          });
+        }
+      }
+
+      const nativeWorkspaceRequest =
+        ctx.path === "/organization/invite-member" ||
+        ctx.path === "/organization/remove-member";
+      const nativeViewer = nativeWorkspaceRequest
+        ? await getSessionFromCtx(ctx, { disableRefresh: true }).catch(
+            () => null,
+          )
+        : null;
+      const nativeWorkspaceId =
+        typeof ctx.body?.organizationId === "string"
+          ? ctx.body.organizationId
+          : nativeViewer?.session.activeOrganizationId;
+      if (nativeViewer && typeof nativeWorkspaceId === "string") {
+        // The provider trims the actor's owner token on invitation and
+        // removal, unlike its other authorization checks, so legacy padded
+        // grants stay quarantined instead of becoming canonical ownership.
+        await assertNativeOwnerRoleSafe(
+          nativeViewer.user.id,
+          nativeWorkspaceId,
+        );
+      }
+
+      if (ctx.path === "/organization/invite-member") {
+        // This hook runs before validation. Normalize only valid role shapes,
+        // including arrays; the provider still validates role names and auth.
+        // Resends bypass the creation hook and must pass this check too.
+        const role = normalizeInvitationRole(ctx.body?.role);
+        if (role !== undefined && ctx.body) {
+          ctx.body.role = role;
+        }
+        if (
+          nativeViewer &&
+          typeof nativeWorkspaceId === "string" &&
+          typeof ctx.body?.role === "string"
+        ) {
+          await assertInvitationOwnerAllowed({
+            role: ctx.body.role,
+            organizationId: nativeWorkspaceId,
+            inviterId: nativeViewer.user.id,
+          });
+        }
+        if (ctx.body?.resend === true && typeof ctx.body.email === "string") {
+          if (nativeViewer && typeof nativeWorkspaceId === "string") {
+            await assertOwnerInvitationResendAllowed(
+              nativeViewer.user.id,
+              nativeWorkspaceId,
+              ctx.body.email,
+            );
+          }
+        }
       }
 
       if (ctx.path === "/organization/invite-member") {

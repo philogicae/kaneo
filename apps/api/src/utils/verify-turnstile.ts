@@ -1,3 +1,4 @@
+import { resolveFileSecret } from "./file-secret";
 import { sendOutboundRequest } from "./outbound-request";
 
 const TURNSTILE_VERIFY_URL =
@@ -23,7 +24,7 @@ export async function verifyTurnstile(
   token: unknown,
   remoteIp?: string | null,
 ): Promise<TurnstileResult> {
-  const secret = process.env.TURNSTILE_SECRET_KEY;
+  const secret = resolveFileSecret("TURNSTILE_SECRET_KEY");
   if (!secret) return { ok: true };
   const failure = {
     ok: false,

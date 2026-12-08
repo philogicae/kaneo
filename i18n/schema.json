@@ -1389,9 +1389,12 @@
 							"properties": {
 								"createFailed": {
 									"type": "string"
+								},
+								"workspaceCreated": {
+									"type": "string"
 								}
 							},
-							"required": ["createFailed"]
+							"required": ["createFailed", "workspaceCreated"]
 						},
 						"validation": {
 							"type": "object",
@@ -1849,6 +1852,33 @@
 								}
 							},
 							"required": ["live", "liveNoName", "ready", "untitled"]
+						},
+						"createWorkspaceTitle": {
+							"type": "string"
+						},
+						"createWorkspaceSubtitle": {
+							"type": "string"
+						},
+						"descriptionOptional": {
+							"type": "string"
+						},
+						"createWorkspace": {
+							"type": "string"
+						},
+						"creating": {
+							"type": "string"
+						},
+						"workspaceCreatedTitle": {
+							"type": "string"
+						},
+						"redirectingToWorkspace": {
+							"type": "string"
+						},
+						"workspacePageTitle": {
+							"type": "string"
+						},
+						"descriptionPlaceholder": {
+							"type": "string"
 						}
 					},
 					"required": [
@@ -1875,7 +1905,16 @@
 						"invite",
 						"plan",
 						"ready",
-						"preview"
+						"preview",
+						"createWorkspaceTitle",
+						"createWorkspaceSubtitle",
+						"descriptionOptional",
+						"createWorkspace",
+						"creating",
+						"workspaceCreatedTitle",
+						"redirectingToWorkspace",
+						"workspacePageTitle",
+						"descriptionPlaceholder"
 					]
 				},
 				"profileSetup": {
@@ -5728,11 +5767,23 @@
 								"nameExists": {
 									"type": "string"
 								},
+								"noCommas": {
+									"type": "string"
+								},
+								"nameTooLong": {
+									"type": "string"
+								},
 								"permissionRequired": {
 									"type": "string"
 								}
 							},
-							"required": ["nameRequired", "nameExists", "permissionRequired"]
+							"required": [
+								"nameRequired",
+								"nameExists",
+								"noCommas",
+								"nameTooLong",
+								"permissionRequired"
+							]
 						},
 						"toast": {
 							"type": "object",
@@ -9908,12 +9959,20 @@
 								},
 								"threadIdInvalid": {
 									"type": "string"
+								},
+								"serverUrlInvalid": {
+									"type": "string"
+								},
+								"botTokenRequiredForServer": {
+									"type": "string"
 								}
 							},
 							"required": [
 								"botTokenInvalid",
 								"chatIdRequired",
-								"threadIdInvalid"
+								"threadIdInvalid",
+								"serverUrlInvalid",
+								"botTokenRequiredForServer"
 							]
 						},
 						"toast": {
@@ -9962,6 +10021,15 @@
 							"type": "string"
 						},
 						"botTokenHintConfigured": {
+							"type": "string"
+						},
+						"serverUrlLabel": {
+							"type": "string"
+						},
+						"serverUrlPlaceholder": {
+							"type": "string"
+						},
+						"serverUrlHint": {
 							"type": "string"
 						},
 						"chatIdLabel": {
@@ -10076,6 +10144,9 @@
 						"botTokenPlaceholder",
 						"botTokenHint",
 						"botTokenHintConfigured",
+						"serverUrlLabel",
+						"serverUrlPlaceholder",
+						"serverUrlHint",
 						"chatIdLabel",
 						"chatIdPlaceholder",
 						"threadIdLabel",
@@ -16373,9 +16444,25 @@
 						},
 						"noMatches": {
 							"type": "string"
+						},
+						"customFieldsLoading": {
+							"type": "string"
+						},
+						"customFieldsRefreshError": {
+							"type": "string"
+						},
+						"customFieldsUnavailable": {
+							"type": "string"
 						}
 					},
-					"required": ["label", "removeFilter", "noMatches"]
+					"required": [
+						"label",
+						"removeFilter",
+						"noMatches",
+						"customFieldsLoading",
+						"customFieldsRefreshError",
+						"customFieldsUnavailable"
+					]
 				},
 				"filterMenu": {
 					"type": "object",
@@ -16905,6 +16992,122 @@
 						"updateError",
 						"updateSuccess"
 					]
+				},
+				"timeTracking": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"title": {
+							"type": "string"
+						},
+						"start": {
+							"type": "string"
+						},
+						"stop": {
+							"type": "string"
+						},
+						"running": {
+							"type": "string"
+						},
+						"empty": {
+							"type": "string"
+						},
+						"unknownUser": {
+							"type": "string"
+						},
+						"startError": {
+							"type": "string"
+						},
+						"stopError": {
+							"type": "string"
+						},
+						"loadError": {
+							"type": "string"
+						},
+						"retry": {
+							"type": "string"
+						},
+						"durationSeconds": {
+							"type": "string"
+						},
+						"durationMinutes": {
+							"type": "string"
+						},
+						"durationHoursMinutes": {
+							"type": "string"
+						}
+					},
+					"required": [
+						"title",
+						"start",
+						"stop",
+						"running",
+						"empty",
+						"unknownUser",
+						"startError",
+						"stopError",
+						"loadError",
+						"retry",
+						"durationSeconds",
+						"durationMinutes",
+						"durationHoursMinutes"
+					]
+				},
+				"dateFilter": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"startDate": {
+							"type": "string"
+						},
+						"noDate": {
+							"type": "string"
+						},
+						"condition": {
+							"type": "string"
+						},
+						"exact": {
+							"type": "string"
+						},
+						"range": {
+							"type": "string"
+						},
+						"before": {
+							"type": "string"
+						},
+						"after": {
+							"type": "string"
+						},
+						"apply": {
+							"type": "string"
+						},
+						"exactValue": {
+							"type": "string"
+						},
+						"beforeValue": {
+							"type": "string"
+						},
+						"afterValue": {
+							"type": "string"
+						},
+						"rangeValue": {
+							"type": "string"
+						}
+					},
+					"required": [
+						"startDate",
+						"noDate",
+						"condition",
+						"exact",
+						"range",
+						"before",
+						"after",
+						"apply",
+						"exactValue",
+						"beforeValue",
+						"afterValue",
+						"rangeValue"
+					]
 				}
 			},
 			"required": [
@@ -16957,7 +17160,9 @@
 				"boardGroup",
 				"boardSearchPlaceholder",
 				"recurrence",
-				"reminders"
+				"reminders",
+				"timeTracking",
+				"dateFilter"
 			]
 		},
 		"invitations": {

@@ -1,9 +1,16 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vite-plus/test";
 import { ActiveFiltersBar } from "./active-filters-bar";
 import type { FilterSubject } from "./filter-subject";
 
-vi.mock("react-i18next", () => ({
+vi.mock("react-i18next", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("react-i18next")>()),
   useTranslation: () => ({
     t: (key: string, options?: Record<string, unknown>) =>
       options?.name ? `${key}:${options.name}` : key,
@@ -74,4 +81,72 @@ it("shows the negative operator for an excluded subject", () => {
     />,
   );
   expect(screen.getByRole("button", { name: "is none of" })).toBeVisible();
+});
+
+it("announces pending custom-field values without losing the selected filter", () => {
+  render(
+    <ActiveFiltersBar
+      subjects={[subject({ id: "customField:size", selected: ["high"] })]}
+      onClear={vi.fn()}
+      customFieldValues={{
+        hasData: false,
+        isLoading: true,
+        isError: false,
+        retry: vi.fn(),
+      }}
+    />,
+  );
+  expect(screen.getByRole("status")).toHaveTextContent(
+    "tasks:filterBar.customFieldsLoading",
+  );
+  expect(screen.getByRole("button", { name: "High" })).toBeVisible();
+});
+
+it.each([false, true])(
+  "explains failed custom-field requests and retries with cached data=%s",
+  (hasData) => {
+    const retry = vi.fn();
+    render(
+      <ActiveFiltersBar
+        subjects={[subject({ selected: ["high"] })]}
+        onClear={vi.fn()}
+        customFieldValues={{ hasData, isLoading: false, isError: true, retry }}
+      />,
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      hasData
+        ? "tasks:filterBar.customFieldsRefreshError"
+        : "tasks:filterBar.customFieldsUnavailable",
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: "common:error.tryAgain" }),
+    );
+    expect(retry).toHaveBeenCalledOnce();
+  },
+);
+it("closes the date filter popup after applying from an active chip", async () => {
+  const onDateApply = vi.fn();
+  render(
+    <ActiveFiltersBar
+      subjects={[
+        subject({
+          id: "startDate",
+          label: "Start date",
+          selected: ["exact:2026-10-15"],
+          options: [{ value: "exact:2026-10-15", label: "On Oct 15, 2026" }],
+          onDateApply,
+        }),
+      ]}
+      onClear={vi.fn()}
+    />,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "On Oct 15, 2026" }));
+  expect(await screen.findByRole("grid")).toBeVisible();
+  fireEvent.click(
+    screen.getByRole("button", { name: "tasks:dateFilter.apply" }),
+  );
+  expect(onDateApply).toHaveBeenCalledWith("exact:2026-10-15");
+  await waitFor(() =>
+    expect(screen.queryByRole("grid")).not.toBeInTheDocument(),
+  );
 });

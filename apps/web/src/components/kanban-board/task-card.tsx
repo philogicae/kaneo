@@ -526,6 +526,7 @@ function TaskCard({
   disableDragDrop = false,
   isFinalColumn,
 }: TaskCardProps) {
+  const sortableData = useMemo(() => ({ isFinalColumn }), [isFinalColumn]);
   const {
     attributes,
     listeners,
@@ -536,7 +537,7 @@ function TaskCard({
   } = useSortable({
     id: task.id,
     disabled: disableDragDrop,
-    data: { isFinalColumn },
+    data: sortableData,
   });
   const { handleClick, handleKeyDown } = useTaskCardClick(task, listeners);
 

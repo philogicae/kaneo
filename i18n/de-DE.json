@@ -354,7 +354,8 @@
 			"workspaceName": "Workspace-Name",
 			"workspaceNamePlaceholder": "z. B. Acme Inc, Mein Team",
 			"toast": {
-				"createFailed": "Workspace konnte nicht erstellt werden"
+				"createFailed": "Workspace konnte nicht erstellt werden",
+				"workspaceCreated": "Workspace created successfully"
 			},
 			"validation": {
 				"workspaceNameRequired": "Workspace-Name ist erforderlich",
@@ -471,7 +472,16 @@
 				"liveNoName": "Live-Vorschau",
 				"ready": "{{name}} ist bereit",
 				"untitled": "Dein Workspace"
-			}
+			},
+			"createWorkspace": "Create workspace",
+			"createWorkspaceSubtitle": "Workspaces hold your projects and the people you work with.",
+			"createWorkspaceTitle": "Create a workspace",
+			"creating": "Creating…",
+			"descriptionOptional": "Description (optional)",
+			"redirectingToWorkspace": "Taking you to {{name}}…",
+			"workspaceCreatedTitle": "Workspace created",
+			"workspacePageTitle": "Create workspace",
+			"descriptionPlaceholder": "What does your team work on?"
 		},
 		"profileSetup": {
 			"pageTitle": "Profil vervollständigen",
@@ -1553,7 +1563,9 @@
 			"validation": {
 				"botTokenInvalid": "Gib einen gültigen Telegram-Bot-Token ein",
 				"chatIdRequired": "Chat-ID ist erforderlich",
-				"threadIdInvalid": "Gib eine gültige Themen-ID ein"
+				"threadIdInvalid": "Gib eine gültige Themen-ID ein",
+				"botTokenRequiredForServer": "Enter the bot token again to use a different server",
+				"serverUrlInvalid": "Enter a valid server URL, for example https://tg.example.com"
 			},
 			"toast": {
 				"saved": "Telegram-Integration erfolgreich gespeichert",
@@ -1568,6 +1580,9 @@
 			"botTokenPlaceholder": "123456789:AAExampleBotToken",
 			"botTokenHint": "Erstelle mit BotFather einen Bot und füge seinen Token hier ein.",
 			"botTokenHintConfigured": "Aktueller Token: {{token}}",
+			"serverUrlHint": "Optional. Set this if you run your own Bot API server. Leave empty to use api.telegram.org.",
+			"serverUrlLabel": "Bot API server URL",
+			"serverUrlPlaceholder": "https://api.telegram.org",
 			"chatIdLabel": "Chat-ID",
 			"chatIdPlaceholder": "-1001234567890 oder @team_updates",
 			"threadIdLabel": "Themen-ID",
@@ -1884,7 +1899,9 @@
 			"validation": {
 				"nameRequired": "Rollenname ist erforderlich",
 				"nameExists": "Eine Rolle mit diesem Namen existiert bereits",
-				"permissionRequired": "Mindestens eine Berechtigung muss ausgewählt werden"
+				"permissionRequired": "Mindestens eine Berechtigung muss ausgewählt werden",
+				"noCommas": "Role name may not contain commas",
+				"nameTooLong": "Role name must be 64 characters or fewer"
 			},
 			"toast": {
 				"created": "Rolle erstellt",
@@ -3378,6 +3395,20 @@
 		"movedFromOtherProject": "hat die Aufgabe aus einem anderen Projekt nach „{{to}}“ verschoben"
 	},
 	"tasks": {
+		"dateFilter": {
+			"startDate": "Startdatum",
+			"noDate": "Kein Datum",
+			"condition": "Datumsbedingung",
+			"exact": "Genaues Datum",
+			"range": "Datumsbereich",
+			"before": "Vor",
+			"after": "Nach",
+			"apply": "Datumsfilter anwenden",
+			"exactValue": "Am {{date}}",
+			"beforeValue": "Vor dem {{date}}",
+			"afterValue": "Nach dem {{date}}",
+			"rangeValue": "{{date}} – {{end}}"
+		},
 		"title": "Aufgaben",
 		"status": {
 			"label": "Status",
@@ -3926,7 +3957,10 @@
 		"filterBar": {
 			"label": "Aktive Filter",
 			"removeFilter": "Filter {{name}} entfernen",
-			"noMatches": "Keine Aufgaben passen zu deiner Suche oder deinen Filtern."
+			"noMatches": "Keine Aufgaben passen zu deiner Suche oder deinen Filtern.",
+			"customFieldsLoading": "Loading custom-field values. Results are shown without custom-field filters.",
+			"customFieldsRefreshError": "Custom-field values could not be refreshed. Results may be out of date.",
+			"customFieldsUnavailable": "Custom-field values could not be loaded. Results are shown without custom-field filters."
 		},
 		"filterMenu": {
 			"addFilter": "Filter hinzufügen…",
@@ -4024,6 +4058,21 @@
 			"updateSuccess": "Reminders updated successfully",
 			"weeksBefore_one": "{{count}} week before",
 			"weeksBefore_other": "{{count}} weeks before"
+		},
+		"timeTracking": {
+			"title": "Zeiterfassung",
+			"start": "Timer starten",
+			"stop": "Timer stoppen",
+			"running": "Läuft",
+			"empty": "Noch keine Zeit erfasst.",
+			"unknownUser": "Unbekannt",
+			"startError": "Der Timer konnte nicht gestartet werden.",
+			"stopError": "Der Timer konnte nicht gestoppt werden.",
+			"loadError": "Die Zeiteinträge konnten nicht geladen werden.",
+			"retry": "Erneut versuchen",
+			"durationSeconds": "{{seconds, number}} Sek.",
+			"durationMinutes": "{{minutes, number}} Min.",
+			"durationHoursMinutes": "{{hours, number}} Std. {{minutes, number}} Min."
 		}
 	},
 	"invitations": {

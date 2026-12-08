@@ -1,3 +1,4 @@
+import type { TFunction } from "i18next";
 import { describe, expect, it } from "vite-plus/test";
 import type { Notification } from "@/types/notification";
 import {
@@ -5,7 +6,7 @@ import {
   getNotificationTitle,
 } from "./notification-text";
 
-const t = (key: string, options?: Record<string, unknown>) => {
+const tPlain = (key: string, options?: Record<string, unknown>) => {
   if (key === "notifications:reminderLeadTime.days") {
     return `${options?.count} days`;
   }
@@ -20,6 +21,7 @@ const t = (key: string, options?: Record<string, unknown>) => {
   }
   return key;
 };
+const t = tPlain as unknown as TFunction;
 
 function notification(
   type: string,

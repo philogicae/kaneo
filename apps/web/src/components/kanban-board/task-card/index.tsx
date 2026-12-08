@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import type { CSSProperties } from "react";
@@ -16,6 +17,7 @@ function TaskCard({
   disableDragDrop = false,
   isFinalColumn,
 }: TaskCardProps) {
+  const sortableData = useMemo(() => ({ isFinalColumn }), [isFinalColumn]);
   const {
     attributes,
     listeners,
@@ -26,7 +28,7 @@ function TaskCard({
   } = useSortable({
     id: task.id,
     disabled: disableDragDrop,
-    data: { isFinalColumn },
+    data: sortableData,
   });
   // The context menu trigger inside the card stops touchstart from bubbling,
   // so the TouchSensor listens on that trigger instead of this wrapper.

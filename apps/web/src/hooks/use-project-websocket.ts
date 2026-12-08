@@ -5,6 +5,7 @@ import { getApiUrl } from "@/fetchers/get-api-url";
 import type { ResumePreview } from "@/fetchers/integration-sync/types";
 import getTask from "@/fetchers/task/get-task";
 import { authClient } from "@/lib/auth-client";
+import { invalidateTaskRelations } from "@/lib/invalidate-task-relations";
 import {
   hasSyncTaskSample,
   patchSyncTaskTitles,
@@ -179,21 +180,10 @@ export function useProjectWebSocket(projectId: string) {
             }
 
             if (message.type === "TASK_RELATION_UPDATED") {
-              if (message.sourceTaskId) {
-                queryClient.invalidateQueries({
-                  queryKey: ["task", message.sourceTaskId],
-                });
-                queryClient.invalidateQueries({
-                  queryKey: ["task-relations", message.sourceTaskId],
-                });
-              }
-              if (message.targetTaskId) {
-                queryClient.invalidateQueries({
-                  queryKey: ["task", message.targetTaskId],
-                });
-                queryClient.invalidateQueries({
-                  queryKey: ["task-relations", message.targetTaskId],
-                });
+              for (const id of [message.sourceTaskId, message.targetTaskId]) {
+                if (!id) continue;
+                queryClient.invalidateQueries({ queryKey: ["task", id] });
+                void invalidateTaskRelations(queryClient, id);
               }
               if (!message.sourceTaskId && !message.targetTaskId) {
                 queryClient.invalidateQueries({

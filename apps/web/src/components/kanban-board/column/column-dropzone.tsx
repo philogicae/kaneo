@@ -3,6 +3,7 @@ import {
   type SortingStrategy,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
+import { useStableSortableItems } from "@/lib/use-stable-sortable-items";
 import type { ProjectWithTasks } from "@/types/project";
 import TaskCard from "../task-card";
 
@@ -19,9 +20,11 @@ export function ColumnDropzone({
   disableDragDrop = false,
   disableSorting = false,
 }: ColumnDropzoneProps) {
+  const items = useStableSortableItems(column.tasks);
+
   return (
     <SortableContext
-      items={column.tasks}
+      items={items}
       strategy={disableSorting ? keepOrder : verticalListSortingStrategy}
     >
       <div className="flex flex-col gap-2">

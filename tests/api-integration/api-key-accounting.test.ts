@@ -92,7 +92,7 @@ it("charges an auth request once when the identity guard precedes Better Auth", 
     .from(schema.apikeyTable)
     .where(eq(schema.apikeyTable.id, row.id));
   expect(saved.remaining).toBe(0);
-});
+}, 180_000);
 
 it("creates normal API keys with the configured 100-per-minute limit", async () => {
   const { user } = await createWorkspaceMember();

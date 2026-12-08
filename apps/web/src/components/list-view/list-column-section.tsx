@@ -3,6 +3,7 @@ import {
   SortableContext,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
+import { useStableSortableItems } from "@/lib/use-stable-sortable-items";
 import { AnimatePresence, motion } from "framer-motion";
 import { Archive, ChevronRight, Plus } from "lucide-react";
 import { memo, useState } from "react";
@@ -42,6 +43,7 @@ const ListColumnSection = memo(function ListColumnSection({
     id: column.id,
     data: { type: "column", column },
   });
+  const items = useStableSortableItems(column.tasks);
 
   return (
     <div
@@ -112,10 +114,7 @@ const ListColumnSection = memo(function ListColumnSection({
               "transition-[translate,opacity] duration-150 ease-out starting:-translate-y-1 starting:opacity-0 motion-reduce:starting:translate-y-0",
           )}
         >
-          <SortableContext
-            items={column.tasks}
-            strategy={verticalListSortingStrategy}
-          >
+          <SortableContext items={items} strategy={verticalListSortingStrategy}>
             <AnimatePresence initial={false} mode="popLayout">
               {column.tasks.map((task) => (
                 <motion.div

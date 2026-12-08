@@ -161,6 +161,9 @@ function CreateTaskModal({
   const [assigneeId, setAssigneeId] = useState("");
   const [startDate, setStartDate] = useState<Date | undefined>(undefined);
   const [dueDate, setDueDate] = useState<Date | undefined>(undefined);
+  const [projectOpen, setProjectOpen] = useState(false);
+  const [priorityOpen, setPriorityOpen] = useState(false);
+  const [assigneeOpen, setAssigneeOpen] = useState(false);
   const [createMore, setCreateMore] = useState(false);
   const [labels, setLabels] = useState<Label[]>([]);
   const [draftTask, setDraftTask] = useState<Task | null>(null);
@@ -870,7 +873,7 @@ function CreateTaskModal({
 
             <div className="flex flex-wrap items-center gap-2 py-2">
               {!explicitProjectId && (
-                <Popover>
+                <Popover open={projectOpen} onOpenChange={setProjectOpen}>
                   <PopoverTrigger asChild>
                     <button
                       type="button"
@@ -895,9 +898,10 @@ function CreateTaskModal({
                           key={workspaceProject.id}
                           type="button"
                           className="w-full flex items-center gap-2 px-2 py-1.5 text-sm hover:bg-accent/50 text-left transition-colors h-8"
-                          onClick={() =>
-                            setSelectedProjectId(workspaceProject.id)
-                          }
+                          onClick={() => {
+                            setSelectedProjectId(workspaceProject.id);
+                            setProjectOpen(false);
+                          }}
                         >
                           <span className="text-sm truncate">
                             {workspaceProject.name}
@@ -962,7 +966,7 @@ function CreateTaskModal({
                 </PopoverContent>
               </Popover>
 
-              <Popover>
+              <Popover open={priorityOpen} onOpenChange={setPriorityOpen}>
                 <PopoverTrigger asChild>
                   <button
                     type="button"
@@ -988,7 +992,10 @@ function CreateTaskModal({
                         key={option.value}
                         type="button"
                         className="w-full flex items-center gap-2 px-2 py-1.5 text-sm hover:bg-accent/50 text-left transition-colors h-8"
-                        onClick={() => setPriority(option.value as Priority)}
+                        onClick={() => {
+                          setPriority(option.value as Priority);
+                          setPriorityOpen(false);
+                        }}
                       >
                         {getPriorityIcon(option.value)}
                         <span className="text-sm">{option.label}</span>
@@ -1001,7 +1008,7 @@ function CreateTaskModal({
                 </PopoverContent>
               </Popover>
 
-              <Popover>
+              <Popover open={assigneeOpen} onOpenChange={setAssigneeOpen}>
                 <PopoverTrigger asChild>
                   <button
                     type="button"
@@ -1038,7 +1045,10 @@ function CreateTaskModal({
                     <button
                       type="button"
                       className="w-full flex items-center gap-2 px-2 py-1.5 text-sm hover:bg-accent/50 text-left transition-colors h-8"
-                      onClick={() => setAssigneeId("")}
+                      onClick={() => {
+                        setAssigneeId("");
+                        setAssigneeOpen(false);
+                      }}
                     >
                       <div
                         className="w-6 h-6 rounded-full bg-muted border border-border flex items-center justify-center"
@@ -1060,7 +1070,10 @@ function CreateTaskModal({
                         key={member.userId}
                         type="button"
                         className="w-full flex items-center gap-2 px-2 py-1.5 text-sm hover:bg-accent/50 text-left transition-colors h-8"
-                        onClick={() => setAssigneeId(member.userId || "")}
+                        onClick={() => {
+                          setAssigneeId(member.userId || "");
+                          setAssigneeOpen(false);
+                        }}
                       >
                         <Avatar className="h-6 w-6">
                           <AvatarImage

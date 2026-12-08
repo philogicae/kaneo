@@ -130,7 +130,11 @@ async function openInstallation(
           page: repositoryPage,
           request,
         });
-      return data.repositories;
+      // Octokit can widen numeric ids to bigint; the API stores numbers.
+      return data.repositories.map((repo) => ({
+        ...repo,
+        id: Number(repo.id),
+      }));
     },
     authorize: (candidates: CandidateRepository[]) =>
       authorizeRepositories(lookup, installation.id, candidates),

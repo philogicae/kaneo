@@ -1,6 +1,7 @@
+import type { TFunction } from "i18next";
 import type { CustomFieldDefinition } from "@/components/project/custom-fields/types";
 
-type Translate = (key: string, options?: Record<string, unknown>) => string;
+type Translate = TFunction;
 
 type DescribedField = Pick<
   CustomFieldDefinition,

@@ -1,6 +1,7 @@
+import type { TFunction } from "i18next";
 import type { GithubVerificationOutcome } from "@/components/project/github-integration/describe-github-verification";
 
-type Translate = (key: string, options?: Record<string, unknown>) => string;
+type Translate = TFunction;
 
 export function githubVerificationMessage(
   outcome: GithubVerificationOutcome,

@@ -354,7 +354,8 @@
 			"workspaceName": "워크스페이스 이름",
 			"workspaceNamePlaceholder": "예: Acme Inc, 우리 팀",
 			"toast": {
-				"createFailed": "워크스페이스 생성에 실패했습니다"
+				"createFailed": "워크스페이스 생성에 실패했습니다",
+				"workspaceCreated": "Workspace created successfully"
 			},
 			"validation": {
 				"workspaceNameRequired": "워크스페이스 이름은 필수입니다",
@@ -466,7 +467,16 @@
 				"liveNoName": "실시간 미리보기",
 				"ready": "{{name}} 준비 완료",
 				"untitled": "내 워크스페이스"
-			}
+			},
+			"createWorkspace": "Create workspace",
+			"createWorkspaceSubtitle": "Workspaces hold your projects and the people you work with.",
+			"createWorkspaceTitle": "Create a workspace",
+			"creating": "Creating…",
+			"descriptionOptional": "Description (optional)",
+			"redirectingToWorkspace": "Taking you to {{name}}…",
+			"workspaceCreatedTitle": "Workspace created",
+			"workspacePageTitle": "Create workspace",
+			"descriptionPlaceholder": "What does your team work on?"
 		},
 		"profileSetup": {
 			"pageTitle": "프로필 완성",
@@ -1465,7 +1475,9 @@
 			"validation": {
 				"botTokenInvalid": "유효한 Telegram 봇 토큰을 입력하세요",
 				"chatIdRequired": "채팅 ID는 필수입니다",
-				"threadIdInvalid": "유효한 토픽 ID를 입력하세요"
+				"threadIdInvalid": "유효한 토픽 ID를 입력하세요",
+				"botTokenRequiredForServer": "Enter the bot token again to use a different server",
+				"serverUrlInvalid": "Enter a valid server URL, for example https://tg.example.com"
 			},
 			"toast": {
 				"saved": "Telegram 연동이 저장되었습니다",
@@ -1480,6 +1492,9 @@
 			"botTokenPlaceholder": "123456789:AAExampleBotToken",
 			"botTokenHint": "BotFather로 봇을 만들고 해당 토큰을 여기에 붙여넣으세요.",
 			"botTokenHintConfigured": "현재 토큰: {{token}}",
+			"serverUrlHint": "Optional. Set this if you run your own Bot API server. Leave empty to use api.telegram.org.",
+			"serverUrlLabel": "Bot API server URL",
+			"serverUrlPlaceholder": "https://api.telegram.org",
 			"chatIdLabel": "채팅 ID",
 			"chatIdPlaceholder": "-1001234567890 또는 @team_updates",
 			"threadIdLabel": "토픽 ID",
@@ -1795,7 +1810,9 @@
 			"validation": {
 				"nameRequired": "역할 이름은 필수입니다",
 				"nameExists": "같은 이름의 역할이 이미 있습니다",
-				"permissionRequired": "최소 한 개의 권한을 선택해야 합니다"
+				"permissionRequired": "최소 한 개의 권한을 선택해야 합니다",
+				"noCommas": "Role name may not contain commas",
+				"nameTooLong": "Role name must be 64 characters or fewer"
 			},
 			"toast": {
 				"created": "역할이 생성되었습니다",
@@ -3326,6 +3343,20 @@
 		"movedFromOtherProject": "moved task from another project to \"{{to}}\""
 	},
 	"tasks": {
+		"dateFilter": {
+			"startDate": "시작일",
+			"noDate": "날짜 없음",
+			"condition": "날짜 조건",
+			"exact": "특정 날짜",
+			"range": "날짜 범위",
+			"before": "지정일 이전",
+			"after": "지정일 이후",
+			"apply": "날짜 필터 적용",
+			"exactValue": "{{date}} 당일",
+			"beforeValue": "{{date}} 이전",
+			"afterValue": "{{date}} 이후",
+			"rangeValue": "{{date}} – {{end}}"
+		},
 		"title": "작업",
 		"status": {
 			"label": "상태",
@@ -3867,7 +3898,10 @@
 		"filterBar": {
 			"label": "적용된 필터",
 			"removeFilter": "{{name}} 필터 제거",
-			"noMatches": "검색 또는 필터와 일치하는 작업이 없습니다."
+			"noMatches": "검색 또는 필터와 일치하는 작업이 없습니다.",
+			"customFieldsLoading": "Loading custom-field values. Results are shown without custom-field filters.",
+			"customFieldsRefreshError": "Custom-field values could not be refreshed. Results may be out of date.",
+			"customFieldsUnavailable": "Custom-field values could not be loaded. Results are shown without custom-field filters."
 		},
 		"filterMenu": {
 			"addFilter": "필터 추가…",
@@ -3950,6 +3984,21 @@
 			"updateError": "Failed to update reminders",
 			"updateSuccess": "Reminders updated successfully",
 			"weeksBefore_other": "{{count}} weeks before"
+		},
+		"timeTracking": {
+			"empty": "No time logged yet.",
+			"loadError": "Failed to load time entries.",
+			"retry": "Retry",
+			"running": "Running",
+			"start": "Start timer",
+			"startError": "Failed to start the timer.",
+			"stop": "Stop timer",
+			"stopError": "Failed to stop the timer.",
+			"title": "Time tracking",
+			"unknownUser": "Unknown",
+			"durationSeconds": "{{seconds, number}}초",
+			"durationMinutes": "{{minutes, number}}분",
+			"durationHoursMinutes": "{{hours, number}}시간 {{minutes, number}}분"
 		}
 	},
 	"invitations": {

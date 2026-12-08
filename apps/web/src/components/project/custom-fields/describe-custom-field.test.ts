@@ -1,3 +1,4 @@
+import type { TFunction } from "i18next";
 import { describe, expect, it } from "vite-plus/test";
 import {
   describeCustomField,
@@ -19,10 +20,11 @@ const english: Record<string, string> = {
   "settings:customFields.startsUnchecked": "Starts unchecked",
 };
 
-const t = (key: string, options: Record<string, unknown> = {}) =>
+const tPlain = (key: string, options: Record<string, unknown> = {}) =>
   (english[key] ?? key).replace(/\{\{(\w+)\}\}/g, (_, name: string) =>
     String(options[name]),
   );
+const t = tPlain as unknown as TFunction;
 
 function describeField(
   type: Parameters<typeof describeCustomField>[0]["type"],

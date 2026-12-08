@@ -65,3 +65,10 @@ apps/web/.tanstack/
 # TypeScript incremental build state
 *.tsbuildinfo
 .vitest/
+
+# Playwright artefacts
+.playwright
+.playwright-*/
+test-results/
+playwright-report/
+blob-report/

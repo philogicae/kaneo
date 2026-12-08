@@ -9,6 +9,7 @@ import { useAutoGrowTextarea } from "@/hooks/use-auto-grow-textarea";
 import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
 import { cn } from "@/lib/cn";
 import debounce from "@/lib/debounce";
+import type Task from "@/types/task";
 import { stripLineBreaks } from "@/lib/strip-line-breaks";
 
 type TaskTitleProps = {
@@ -50,20 +51,16 @@ export default function TaskTitle({ taskId, size = "md" }: TaskTitleProps) {
 
   const debouncedUpdate = useMemo(
     () =>
-      debounce(async (title: string, forTaskId: string) => {
-        if (!isInitializedRef.current) return;
-
-        const currentTask = taskRef.current;
+      debounce(async (title: string, snapshot: Task | undefined) => {
         const updateTaskFn = updateTaskRef.current;
-
         // The sheet can swap tasks before the debounce fires; the typed title
-        // belongs to the task that was open, not the one now on screen.
-        if (!currentTask || currentTask.id !== forTaskId || !updateTaskFn)
-          return;
+        // belongs to the snapshot captured when the user last edited it, not
+        // to whichever task is on screen now.
+        if (!snapshot || !updateTaskFn) return;
 
         try {
           await updateTaskFn({
-            ...currentTask,
+            ...snapshot,
             title,
           });
         } catch (error) {
@@ -73,7 +70,7 @@ export default function TaskTitle({ taskId, size = "md" }: TaskTitleProps) {
     [],
   );
 
-  useEffect(() => () => debouncedUpdate.cancel(), [debouncedUpdate]);
+  useEffect(() => () => void debouncedUpdate.flush(), [debouncedUpdate]);
 
   const title = form.watch("title");
   const textareaRef = useAutoGrowTextarea(title);
@@ -82,9 +79,9 @@ export default function TaskTitle({ taskId, size = "md" }: TaskTitleProps) {
     (value: string) => {
       if (!isInitializedRef.current) return;
 
-      debouncedUpdate(value, taskId);
+      debouncedUpdate(value, taskRef.current);
     },
-    [debouncedUpdate, taskId],
+    [debouncedUpdate],
   );
 
   return (

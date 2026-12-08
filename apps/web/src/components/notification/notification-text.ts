@@ -1,3 +1,4 @@
+import type { TFunction } from "i18next";
 import { getStatusLabel } from "@/lib/i18n/domain";
 import type { Notification } from "@/types/notification";
 
@@ -11,10 +12,7 @@ export function getEventDataRecord(
   return eventData as Record<string, unknown>;
 }
 
-function getReminderLeadTime(
-  eventData: Record<string, unknown>,
-  t: (key: string, options?: Record<string, unknown>) => string,
-) {
+function getReminderLeadTime(eventData: Record<string, unknown>, t: TFunction) {
   const minutes = Number(eventData.leadTimeMinutes ?? 1440);
   if (minutes % 1440 === 0) {
     return t("notifications:reminderLeadTime.days", {
@@ -29,10 +27,7 @@ function getReminderLeadTime(
   return t("notifications:reminderLeadTime.minutes", { count: minutes });
 }
 
-export function getNotificationTitle(
-  notification: Notification,
-  t: (key: string, options?: Record<string, unknown>) => string,
-) {
+export function getNotificationTitle(notification: Notification, t: TFunction) {
   const eventData = getEventDataRecord(notification.eventData);
   if (eventData) {
     switch (notification.type) {
@@ -91,7 +86,7 @@ export function getNotificationTitle(
 
 export function getNotificationContent(
   notification: Notification,
-  t: (key: string, options?: Record<string, unknown>) => string,
+  t: TFunction,
 ) {
   const eventData = getEventDataRecord(notification.eventData);
   if (eventData) {

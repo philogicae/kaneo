@@ -18,6 +18,7 @@ import {
   SortableContext,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
+import { useStableSortableItemsByColumn } from "@/lib/use-stable-sortable-items";
 import { useNavigate } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { produce } from "immer";
@@ -82,6 +83,7 @@ function ListView({
   const navigate = useNavigate();
   const [activeId, setActiveId] = useState<UniqueIdentifier | null>(null);
   const [overColumnId, setOverColumnId] = useState<string | null>(null);
+  const stableColumnItems = useStableSortableItemsByColumn(project.columns);
   const { isExpanded, toggleSection } = useCollapsedSections(
     project.id,
     "list",
@@ -381,7 +383,7 @@ function ListView({
             className="bg-card transition-[translate,opacity] duration-150 ease-out starting:-translate-y-1 starting:opacity-0 motion-reduce:starting:translate-y-0"
           >
             <SortableContext
-              items={column.tasks}
+              items={stableColumnItems.get(column.id) ?? []}
               strategy={verticalListSortingStrategy}
             >
               <AnimatePresence initial={false} mode="popLayout">

@@ -354,7 +354,8 @@
 			"workspaceName": "Название рабочей области",
 			"workspaceNamePlaceholder": "например, Acme Inc, Моя команда",
 			"toast": {
-				"createFailed": "Не удалось создать рабочую область"
+				"createFailed": "Не удалось создать рабочую область",
+				"workspaceCreated": "Workspace created successfully"
 			},
 			"validation": {
 				"workspaceNameRequired": "Название рабочей области обязательно",
@@ -481,7 +482,16 @@
 				"liveNoName": "Предпросмотр",
 				"ready": "Рабочая область {{name}} готова",
 				"untitled": "Ваша рабочая область"
-			}
+			},
+			"createWorkspace": "Create workspace",
+			"createWorkspaceSubtitle": "Workspaces hold your projects and the people you work with.",
+			"createWorkspaceTitle": "Create a workspace",
+			"creating": "Creating…",
+			"descriptionOptional": "Description (optional)",
+			"redirectingToWorkspace": "Taking you to {{name}}…",
+			"workspaceCreatedTitle": "Workspace created",
+			"workspacePageTitle": "Create workspace",
+			"descriptionPlaceholder": "What does your team work on?"
 		},
 		"profileSetup": {
 			"pageTitle": "Заполнение профиля",
@@ -1489,7 +1499,9 @@
 			"validation": {
 				"botTokenInvalid": "Введите корректный токен Telegram-бота",
 				"chatIdRequired": "ID чата обязателен",
-				"threadIdInvalid": "Введите корректный ID темы"
+				"threadIdInvalid": "Введите корректный ID темы",
+				"serverUrlInvalid": "Введите корректный URL сервера, например https://tg.example.com",
+				"botTokenRequiredForServer": "Чтобы сменить сервер, введите токен бота ещё раз"
 			},
 			"toast": {
 				"saved": "Интеграция с Telegram успешно сохранена",
@@ -1504,6 +1516,9 @@
 			"botTokenPlaceholder": "123456789:AAExampleBotToken",
 			"botTokenHint": "Создайте бота через BotFather и вставьте его токен сюда.",
 			"botTokenHintConfigured": "Текущий токен: {{token}}",
+			"serverUrlLabel": "URL сервера Bot API",
+			"serverUrlPlaceholder": "https://api.telegram.org",
+			"serverUrlHint": "Необязательно. Укажите, если у вас свой сервер Bot API. Оставьте пустым, чтобы использовать api.telegram.org.",
 			"chatIdLabel": "ID чата",
 			"chatIdPlaceholder": "-1001234567890 или @team_updates",
 			"threadIdLabel": "ID темы",
@@ -1830,7 +1845,9 @@
 			"validation": {
 				"nameRequired": "Название роли обязательно",
 				"nameExists": "Роль с таким названием уже существует",
-				"permissionRequired": "Необходимо выбрать хотя бы одно право"
+				"permissionRequired": "Необходимо выбрать хотя бы одно право",
+				"noCommas": "Role name may not contain commas",
+				"nameTooLong": "Role name must be 64 characters or fewer"
 			},
 			"toast": {
 				"created": "Роль создана",
@@ -3490,6 +3507,20 @@
 		"movedFromOtherProject": "moved task from another project to \"{{to}}\""
 	},
 	"tasks": {
+		"dateFilter": {
+			"startDate": "Дата начала",
+			"noDate": "Без даты",
+			"condition": "Условие по дате",
+			"exact": "Точная дата",
+			"range": "Диапазон дат",
+			"before": "До",
+			"after": "После",
+			"apply": "Применить фильтр по дате",
+			"exactValue": "На {{date}}",
+			"beforeValue": "До {{date}}",
+			"afterValue": "После {{date}}",
+			"rangeValue": "{{date}} – {{end}}"
+		},
 		"title": "Задачи",
 		"status": {
 			"label": "Статус",
@@ -4100,7 +4131,10 @@
 		"filterBar": {
 			"label": "Активные фильтры",
 			"removeFilter": "Убрать фильтр «{{name}}»",
-			"noMatches": "Нет задач, подходящих под поиск или фильтры."
+			"noMatches": "Нет задач, подходящих под поиск или фильтры.",
+			"customFieldsLoading": "Загружаются значения пользовательских полей. Результаты показаны без фильтров по этим полям.",
+			"customFieldsRefreshError": "Не удалось обновить значения пользовательских полей. Результаты могут быть устаревшими.",
+			"customFieldsUnavailable": "Не удалось загрузить значения пользовательских полей. Результаты показаны без фильтров по этим полям."
 		},
 		"filterMenu": {
 			"addFilter": "Добавить фильтр…",
@@ -4228,6 +4262,21 @@
 			"weeksBefore_many": "{{count}} weeks before",
 			"weeksBefore_one": "{{count}} week before",
 			"weeksBefore_other": "{{count}} weeks before"
+		},
+		"timeTracking": {
+			"empty": "No time logged yet.",
+			"loadError": "Failed to load time entries.",
+			"retry": "Retry",
+			"running": "Running",
+			"start": "Start timer",
+			"startError": "Failed to start the timer.",
+			"stop": "Stop timer",
+			"stopError": "Failed to stop the timer.",
+			"title": "Time tracking",
+			"unknownUser": "Unknown",
+			"durationSeconds": "{{seconds, number}} с",
+			"durationMinutes": "{{minutes, number}} мин",
+			"durationHoursMinutes": "{{hours, number}} ч {{minutes, number}} мин"
 		}
 	},
 	"invitations": {

@@ -1,3 +1,4 @@
+import type { TFunction } from "i18next";
 import { Calendar, CircleAlert, History, UserRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import useActiveWorkspace from "@/hooks/queries/workspace/use-active-workspace";
@@ -168,7 +169,7 @@ function renderActivityContent({
 }: {
   activity: ActivityItem;
   workspaceUsers: WorkspaceUser[] | undefined;
-  t: (key: string, options?: Record<string, unknown>) => string;
+  t: TFunction;
 }) {
   const content = activity.content || "";
   const eventData = getEventDataRecord(activity.eventData);

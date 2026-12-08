@@ -3,6 +3,7 @@ import {
   SortableContext,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
+import { useStableSortableItems } from "@/lib/use-stable-sortable-items";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronRight, type Clock, Plus } from "lucide-react";
 import { memo, useState } from "react";
@@ -40,6 +41,7 @@ const BacklogSection = memo(function BacklogSection({
       column: { id: sectionId, name: title },
     },
   });
+  const items = useStableSortableItems(tasks);
 
   return (
     <div
@@ -103,7 +105,7 @@ const BacklogSection = memo(function BacklogSection({
               "transition-[translate,opacity] duration-150 ease-out starting:-translate-y-1 starting:opacity-0 motion-reduce:starting:translate-y-0",
           )}
         >
-          <SortableContext items={tasks} strategy={verticalListSortingStrategy}>
+          <SortableContext items={items} strategy={verticalListSortingStrategy}>
             <AnimatePresence initial={false} mode="popLayout">
               {tasks.map((task) => (
                 <motion.div

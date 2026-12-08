@@ -1,6 +1,6 @@
 import { useDroppable } from "@dnd-kit/core";
 import { cva } from "class-variance-authority";
-import { memo } from "react";
+import { memo, useRef } from "react";
 import { useBackgroundStore } from "@/store/background";
 import type { ProjectWithTasks } from "@/types/project";
 import { ColumnDropzone } from "./column-dropzone";
@@ -64,9 +64,25 @@ function Column({
   disableSorting = false,
   disableCollectionActions = false,
 }: ColumnProps) {
+  const columnKey = `${column.id}:${column.tasks
+    .map((task) => task.id)
+    .join(",")}`;
+  const droppableCache = useRef<{
+    key: string;
+    data: { type: "column"; column: ProjectWithTasks["columns"][number] };
+  }>({
+    key: columnKey,
+    data: { type: "column", column },
+  });
+  if (droppableCache.current.key !== columnKey) {
+    droppableCache.current = {
+      key: columnKey,
+      data: { type: "column", column },
+    };
+  }
   const { setNodeRef, isOver } = useDroppable({
     id: column.id,
-    data: { type: "column", column },
+    data: droppableCache.current.data,
   });
   const { background } = useBackgroundStore();
 

@@ -24,12 +24,12 @@
 		"test:watch": "vp test --config vitest.config.ts"
 	},
 	"dependencies": {
-		"turndown": "^7.2.4",
+		"turndown": "^7.2.5",
 		"turndown-plugin-gfm": "^1.0.2"
 	},
 	"devDependencies": {
 		"@kaneo/typescript-config": "workspace:*",
-		"@types/node": "^26.6.5",
+		"@types/node": "^26.6.11",
 		"@types/turndown": "^5.0.6",
 		"typescript": "^7.0.2",
 		"vite-plus": "catalog:"

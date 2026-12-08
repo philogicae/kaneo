@@ -29,6 +29,8 @@ import type { BoardGroupBy } from "@/lib/group-tasks";
 import { getPriorityLabel } from "@/lib/i18n/domain";
 import { resolveLabelColor } from "@/lib/label-color";
 import { getPriorityIcon } from "@/lib/priority";
+import { DateFilterEditor } from "@/components/project/task-filters/date-filter-editor";
+import { formatDateCondition } from "@/components/project/task-filters/format-date-condition";
 import type { SortConfig } from "@/lib/sort-tasks";
 import { useBackgroundStore } from "@/store/background";
 import type { ProjectWithTasks } from "@/types/project";
@@ -181,6 +183,7 @@ export default function BoardToolbar({
   const selectedPriorityIds = filters.priority ?? [];
   const selectedAssigneeIds = filters.assignee ?? [];
   const selectedDueDateFilters = filters.dueDate ?? [];
+  const selectedStartDateFilters = filters.startDate ?? [];
   const { background } = useBackgroundStore();
 
   const filterableCustomFields = customFieldDefinitions;
@@ -270,6 +273,21 @@ export default function BoardToolbar({
       ? selectedDueDateFilters.filter((id) => id !== dueDate)
       : [...selectedDueDateFilters, dueDate];
     updateFilter("dueDate", next.length > 0 ? next : null);
+  };
+
+  const toggleStartDateFilter = (value: string) => {
+    const exists = selectedStartDateFilters.includes(value);
+    const next = exists
+      ? selectedStartDateFilters.filter((item) => item !== value)
+      : [...selectedStartDateFilters, value];
+    updateFilter("startDate", next.length > 0 ? next : null);
+  };
+
+  const applyStartDateFilter = (value: string) => {
+    updateFilter("startDate", [
+      ...selectedStartDateFilters.filter((item) => item === "noDate"),
+      value,
+    ]);
   };
 
   const toggleLabelGroup = (label: { name: string; color: string }) => {
@@ -525,6 +543,48 @@ export default function BoardToolbar({
                         </button>
                       ))}
                     </div>
+                  </DropdownMenuSubContent>
+                </DropdownMenuSub>
+
+                <DropdownMenuSub>
+                  <DropdownMenuSubTrigger className="h-8 rounded-md text-sm">
+                    {t("tasks:dateFilter.startDate")}
+                  </DropdownMenuSubTrigger>
+                  <DropdownMenuSubContent className="w-72">
+                    <div className="grid grid-cols-1 gap-1 p-1">
+                      <button
+                        className={`inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-left text-xs ${
+                          selectedStartDateFilters.length === 0
+                            ? "bg-accent text-accent-foreground"
+                            : "text-foreground/90 hover:bg-accent/60 hover:text-foreground"
+                        }`}
+                        onClick={() => updateFilter("startDate", null)}
+                        type="button"
+                      >
+                        <CheckSlot
+                          checked={selectedStartDateFilters.length === 0}
+                        />
+                        {t("tasks:boardFilters.all")}
+                      </button>
+                      <button
+                        className={`inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-left text-xs ${
+                          selectedStartDateFilters.includes("noDate")
+                            ? "bg-accent text-accent-foreground"
+                            : "text-foreground/90 hover:bg-accent/60 hover:text-foreground"
+                        }`}
+                        onClick={() => toggleStartDateFilter("noDate")}
+                        type="button"
+                      >
+                        <CheckSlot
+                          checked={selectedStartDateFilters.includes("noDate")}
+                        />
+                        {t("tasks:dateFilter.noDate")}
+                      </button>
+                    </div>
+                    <DateFilterEditor
+                      selected={selectedStartDateFilters}
+                      onApply={applyStartDateFilter}
+                    />
                   </DropdownMenuSubContent>
                 </DropdownMenuSub>
 
@@ -817,6 +877,23 @@ export default function BoardToolbar({
                       })
                 }
                 onClear={() => updateFilter("dueDate", null)}
+              />
+            )}
+
+            {selectedStartDateFilters.length > 0 && (
+              <ActiveFilterChip
+                subject={t("tasks:dateFilter.startDate")}
+                operator={t("tasks:boardFilters.operators.isAnyOf")}
+                value={
+                  selectedStartDateFilters.length === 1
+                    ? selectedStartDateFilters[0] === "noDate"
+                      ? t("tasks:dateFilter.noDate")
+                      : formatDateCondition(selectedStartDateFilters[0], t)
+                    : t("tasks:boardFilters.selectedCount", {
+                        count: selectedStartDateFilters.length,
+                      })
+                }
+                onClear={() => updateFilter("startDate", null)}
               />
             )}
 

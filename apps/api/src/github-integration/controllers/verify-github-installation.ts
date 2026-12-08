@@ -94,7 +94,11 @@ async function verifyGithubInstallation({
       owner: repositoryOwner,
       repo: repositoryName,
     });
-    repo = data;
+    repo = {
+      ...data,
+      id: Number(data.id),
+      owner: { ...data.owner, id: Number(data.owner.id) },
+    };
   } catch (error) {
     if (isGithubNotFound(error)) {
       return {

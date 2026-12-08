@@ -15,7 +15,7 @@ import {
 } from "@dnd-kit/core";
 import { useNavigate } from "@tanstack/react-router";
 import { useReducedMotion } from "framer-motion";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useUpdateTaskPositions } from "@/hooks/mutations/task/use-update-task-positions";
 import { useRegisterShortcuts } from "@/hooks/use-keyboard-shortcuts";
@@ -62,6 +62,7 @@ function KanbanBoard({
   const [activeIsFinal, setActiveIsFinal] = useState<boolean | undefined>();
   const [activeId, setActiveId] = useState<UniqueIdentifier | null>(null);
   const dragPreview = useDragPreview(project);
+  const draggingRef = useRef(false);
   const { mutate: updateTaskPositions } = useUpdateTaskPositions();
   const navigate = useNavigate();
 
@@ -159,6 +160,7 @@ function KanbanBoard({
   };
 
   const handleDragStart = (event: DragStartEvent) => {
+    draggingRef.current = true;
     dragPreview.clear();
     setActiveId(event.active.id);
     const isFinal = event.active.data?.current?.isFinalColumn;
@@ -166,6 +168,11 @@ function KanbanBoard({
   };
 
   const handleDragOver = (event: DragOverEvent) => {
+    // dnd-kit can still emit drag-over after the drop while its overlay
+    // animation settles. Re-setting the preview then flipped the board between
+    // the store project and the preview, which re-measured SortableContext in a
+    // loop.
+    if (!draggingRef.current) return;
     const { active, over } = event;
     if (disableDragDrop || sortActive || !over) {
       dragPreview.clear();
@@ -175,6 +182,7 @@ function KanbanBoard({
   };
 
   const handleDragEnd = (event: DragEndEvent) => {
+    draggingRef.current = false;
     const { active, over } = event;
     const activeTaskId = active.id.toString();
     const overId = over?.id.toString();
@@ -302,6 +310,7 @@ function KanbanBoard({
       onDragOver={handleDragOver}
       onDragEnd={handleDragEnd}
       onDragCancel={() => {
+        draggingRef.current = false;
         setActiveId(null);
         dragPreview.clear();
       }}

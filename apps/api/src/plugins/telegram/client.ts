@@ -2,6 +2,7 @@ import {
   OutboundRequestError,
   sendOutboundRequest,
 } from "../../utils/outbound-request";
+import { assertTelegramTransport, TELEGRAM_API_URL } from "./config";
 type TelegramMessage = {
   chat_id: string;
   text: string;
@@ -18,17 +19,25 @@ const TELEGRAM_TIMEOUT_MS = 10_000;
 export async function postToTelegram(
   botToken: string,
   message: TelegramMessage,
+  serverUrl?: string,
 ): Promise<void> {
   // Routed through the safe helper: the URL carries the bot token and the
   // response body is Telegram-controlled, so neither may reach an error
   // message or a log.
+  if (serverUrl) {
+    try {
+      assertTelegramTransport(serverUrl);
+    } catch {
+      throw new OutboundRequestError("destination");
+    }
+  }
   const result = await sendOutboundRequest(
-    `https://api.telegram.org/bot${botToken}/sendMessage`,
+    `${serverUrl ?? TELEGRAM_API_URL}/bot${botToken}/sendMessage`,
     {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(message),
     },
-    { readJson: true },
+    { readJson: true, publicDestination: Boolean(serverUrl) },
   );
   if (
     !result ||

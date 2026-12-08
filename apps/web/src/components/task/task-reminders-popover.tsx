@@ -1,3 +1,4 @@
+import type { TFunction } from "i18next";
 import { Bell, BellPlus, Plus, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -46,7 +47,7 @@ const UNIT_KEY_BY_UNIT: Record<ReminderUnit, string> = {
 
 export function formatReminderOffsetLabel(
   minutes: number,
-  t: (key: string, options?: Record<string, unknown>) => string,
+  t: TFunction,
 ): string {
   if (minutes >= MINUTES_IN.week && minutes % MINUTES_IN.week === 0) {
     return t("tasks:reminders.weeksBefore", {

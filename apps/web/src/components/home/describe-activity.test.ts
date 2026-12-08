@@ -1,9 +1,11 @@
+import type { TFunction } from "i18next";
 import { describe, expect, it } from "vite-plus/test";
 import type { WorkspaceActivity } from "@/fetchers/activity/get-workspace-activities";
 import { describeActivity } from "./describe-activity";
 
-const t = (key: string, options?: Record<string, unknown>) =>
+const tPlain = (key: string, options?: Record<string, unknown>) =>
   options ? `${key} ${JSON.stringify(options)}` : key;
+const t = tPlain as unknown as TFunction;
 
 function activity(overrides: Partial<WorkspaceActivity>): WorkspaceActivity {
   return {

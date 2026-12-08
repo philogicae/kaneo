@@ -354,7 +354,8 @@
 			"workspaceName": "Nazwa obszaru roboczego",
 			"workspaceNamePlaceholder": "np. Acme Inc, Mój zespół",
 			"toast": {
-				"createFailed": "Nie udało się utworzyć obszaru roboczego"
+				"createFailed": "Nie udało się utworzyć obszaru roboczego",
+				"workspaceCreated": "Workspace created successfully"
 			},
 			"validation": {
 				"workspaceNameRequired": "Nazwa obszaru roboczego jest wymagana",
@@ -481,7 +482,16 @@
 				"liveNoName": "Podgląd na żywo",
 				"ready": "Obszar {{name}} jest gotowy",
 				"untitled": "Twój obszar roboczy"
-			}
+			},
+			"createWorkspace": "Create workspace",
+			"createWorkspaceSubtitle": "Workspaces hold your projects and the people you work with.",
+			"createWorkspaceTitle": "Create a workspace",
+			"creating": "Creating…",
+			"descriptionOptional": "Description (optional)",
+			"redirectingToWorkspace": "Taking you to {{name}}…",
+			"workspaceCreatedTitle": "Workspace created",
+			"workspacePageTitle": "Create workspace",
+			"descriptionPlaceholder": "What does your team work on?"
 		},
 		"profileSetup": {
 			"pageTitle": "Uzupełnij profil",
@@ -2340,6 +2350,9 @@
 		"telegramIntegration": {
 			"botTokenHint": "Utwórz bota za pomocą BotFather i wklej tutaj jego token.",
 			"botTokenHintConfigured": "Bieżący token: {{token}}",
+			"serverUrlHint": "Optional. Set this if you run your own Bot API server. Leave empty to use api.telegram.org.",
+			"serverUrlLabel": "Bot API server URL",
+			"serverUrlPlaceholder": "https://api.telegram.org",
 			"botTokenLabel": "Token bota",
 			"botTokenPlaceholder": "123456789:AAExampleBotToken",
 			"chatIdLabel": "ID czatu",
@@ -2361,7 +2374,9 @@
 			"validation": {
 				"botTokenInvalid": "Wpisz prawidłowy token bota Telegram",
 				"chatIdRequired": "ID czatu jest wymagane",
-				"threadIdInvalid": "Wpisz prawidłowe ID tematu"
+				"threadIdInvalid": "Wpisz prawidłowe ID tematu",
+				"botTokenRequiredForServer": "Enter the bot token again to use a different server",
+				"serverUrlInvalid": "Enter a valid server URL, for example https://tg.example.com"
 			},
 			"botTokenSavedPlaceholder": "Zapisano. Wklej nowy token, aby go zastąpić.",
 			"loadError": "Nie udało się wczytać ustawień Telegrama.",
@@ -2705,7 +2720,9 @@
 			"validation": {
 				"nameExists": "Rola o tej nazwie już istnieje",
 				"nameRequired": "Nazwa roli jest wymagana",
-				"permissionRequired": "Należy wybrać co najmniej jedno uprawnienie"
+				"permissionRequired": "Należy wybrać co najmniej jedno uprawnienie",
+				"noCommas": "Role name may not contain commas",
+				"nameTooLong": "Role name must be 64 characters or fewer"
 			}
 		},
 		"mattermostIntegration": {
@@ -3854,6 +3871,20 @@
 		}
 	},
 	"tasks": {
+		"dateFilter": {
+			"startDate": "Data rozpoczęcia",
+			"noDate": "Brak daty",
+			"condition": "Warunek daty",
+			"exact": "Dokładna data",
+			"range": "Zakres dat",
+			"before": "Przed",
+			"after": "Po",
+			"apply": "Zastosuj filtr daty",
+			"exactValue": "W dniu {{date}}",
+			"beforeValue": "Przed {{date}}",
+			"afterValue": "Po {{date}}",
+			"rangeValue": "{{date}} – {{end}}"
+		},
 		"title": "Zadania",
 		"actions": {
 			"archive": "Archiwizuj",
@@ -4416,7 +4447,10 @@
 		"filterBar": {
 			"label": "Aktywne filtry",
 			"removeFilter": "Usuń filtr {{name}}",
-			"noMatches": "Żadne zadanie nie pasuje do wyszukiwania ani filtrów."
+			"noMatches": "Żadne zadanie nie pasuje do wyszukiwania ani filtrów.",
+			"customFieldsLoading": "Loading custom-field values. Results are shown without custom-field filters.",
+			"customFieldsRefreshError": "Custom-field values could not be refreshed. Results may be out of date.",
+			"customFieldsUnavailable": "Custom-field values could not be loaded. Results are shown without custom-field filters."
 		},
 		"filterMenu": {
 			"addFilter": "Dodaj filtr…",
@@ -4544,6 +4578,21 @@
 			"weeksBefore_many": "{{count}} weeks before",
 			"weeksBefore_one": "{{count}} week before",
 			"weeksBefore_other": "{{count}} weeks before"
+		},
+		"timeTracking": {
+			"empty": "No time logged yet.",
+			"loadError": "Failed to load time entries.",
+			"retry": "Retry",
+			"running": "Running",
+			"start": "Start timer",
+			"startError": "Failed to start the timer.",
+			"stop": "Stop timer",
+			"stopError": "Failed to stop the timer.",
+			"title": "Time tracking",
+			"unknownUser": "Unknown",
+			"durationSeconds": "{{seconds, number}} s",
+			"durationMinutes": "{{minutes, number}} min",
+			"durationHoursMinutes": "{{hours, number}} godz. {{minutes, number}} min"
 		}
 	},
 	"press": {

@@ -354,7 +354,8 @@
 			"workspaceName": "ワークスペース名",
 			"workspaceNamePlaceholder": "例: Acme Inc, 開発チーム",
 			"toast": {
-				"createFailed": "ワークスペースの作成に失敗しました"
+				"createFailed": "ワークスペースの作成に失敗しました",
+				"workspaceCreated": "Workspace created successfully"
 			},
 			"validation": {
 				"workspaceNameRequired": "ワークスペース名を入力してください",
@@ -466,7 +467,16 @@
 				"liveNoName": "ライブプレビュー",
 				"ready": "{{name}} の準備ができました",
 				"untitled": "あなたのワークスペース"
-			}
+			},
+			"createWorkspace": "Create workspace",
+			"createWorkspaceSubtitle": "Workspaces hold your projects and the people you work with.",
+			"createWorkspaceTitle": "Create a workspace",
+			"creating": "Creating…",
+			"descriptionOptional": "Description (optional)",
+			"redirectingToWorkspace": "Taking you to {{name}}…",
+			"workspaceCreatedTitle": "Workspace created",
+			"workspacePageTitle": "Create workspace",
+			"descriptionPlaceholder": "What does your team work on?"
 		},
 		"profileSetup": {
 			"pageTitle": "プロフィール設定",
@@ -1204,7 +1214,9 @@
 			"validation": {
 				"nameRequired": "ロール名は必須です",
 				"nameExists": "この名前のロールは既に存在します",
-				"permissionRequired": "権限を1つ以上選択してください"
+				"permissionRequired": "権限を1つ以上選択してください",
+				"noCommas": "Role name may not contain commas",
+				"nameTooLong": "Role name must be 64 characters or fewer"
 			},
 			"toast": {
 				"created": "ロールを作成しました",
@@ -1711,7 +1723,9 @@
 			"validation": {
 				"botTokenInvalid": "有効な Telegram ボットトークンを入力してください",
 				"chatIdRequired": "チャット ID は必須です",
-				"threadIdInvalid": "有効なトピック ID を入力してください"
+				"threadIdInvalid": "有効なトピック ID を入力してください",
+				"botTokenRequiredForServer": "Enter the bot token again to use a different server",
+				"serverUrlInvalid": "Enter a valid server URL, for example https://tg.example.com"
 			},
 			"toast": {
 				"saved": "Telegram 連携を保存しました",
@@ -1726,6 +1740,9 @@
 			"botTokenPlaceholder": "123456789:AAExampleBotToken",
 			"botTokenHint": "BotFather でボットを作成し、そのトークンをここに貼り付けます。",
 			"botTokenHintConfigured": "現在のトークン: {{token}}",
+			"serverUrlHint": "Optional. Set this if you run your own Bot API server. Leave empty to use api.telegram.org.",
+			"serverUrlLabel": "Bot API server URL",
+			"serverUrlPlaceholder": "https://api.telegram.org",
 			"chatIdLabel": "チャット ID",
 			"chatIdPlaceholder": "-1001234567890 または @team_updates",
 			"threadIdLabel": "トピック ID",
@@ -3326,6 +3343,20 @@
 		"movedFromOtherProject": "moved task from another project to \"{{to}}\""
 	},
 	"tasks": {
+		"dateFilter": {
+			"startDate": "開始日",
+			"noDate": "日付なし",
+			"condition": "日付の条件",
+			"exact": "指定日",
+			"range": "日付範囲",
+			"before": "指定日より前",
+			"after": "指定日より後",
+			"apply": "日付フィルターを適用",
+			"exactValue": "{{date}}",
+			"beforeValue": "{{date}}より前",
+			"afterValue": "{{date}}より後",
+			"rangeValue": "{{date}} – {{end}}"
+		},
 		"title": "タスク",
 		"status": {
 			"label": "ステータス",
@@ -3867,7 +3898,10 @@
 		"filterBar": {
 			"label": "適用中のフィルター",
 			"removeFilter": "{{name}} フィルターを削除",
-			"noMatches": "検索またはフィルターに一致するタスクはありません。"
+			"noMatches": "検索またはフィルターに一致するタスクはありません。",
+			"customFieldsLoading": "Loading custom-field values. Results are shown without custom-field filters.",
+			"customFieldsRefreshError": "Custom-field values could not be refreshed. Results may be out of date.",
+			"customFieldsUnavailable": "Custom-field values could not be loaded. Results are shown without custom-field filters."
 		},
 		"filterMenu": {
 			"addFilter": "フィルターを追加…",
@@ -3950,6 +3984,21 @@
 			"updateError": "Failed to update reminders",
 			"updateSuccess": "Reminders updated successfully",
 			"weeksBefore_other": "{{count}} weeks before"
+		},
+		"timeTracking": {
+			"empty": "No time logged yet.",
+			"loadError": "Failed to load time entries.",
+			"retry": "Retry",
+			"running": "Running",
+			"start": "Start timer",
+			"startError": "Failed to start the timer.",
+			"stop": "Stop timer",
+			"stopError": "Failed to stop the timer.",
+			"title": "Time tracking",
+			"unknownUser": "Unknown",
+			"durationSeconds": "{{seconds, number}}秒",
+			"durationMinutes": "{{minutes, number}}分",
+			"durationHoursMinutes": "{{hours, number}}時間 {{minutes, number}}分"
 		}
 	},
 	"invitations": {

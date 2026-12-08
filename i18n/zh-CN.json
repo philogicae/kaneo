@@ -354,7 +354,8 @@
 			"workspaceName": "工作区名称",
 			"workspaceNamePlaceholder": "例如：某某公司、我的团队",
 			"toast": {
-				"createFailed": "工作区创建失败"
+				"createFailed": "工作区创建失败",
+				"workspaceCreated": "Workspace created successfully"
 			},
 			"validation": {
 				"workspaceNameRequired": "工作区名称不能为空",
@@ -466,7 +467,16 @@
 				"liveNoName": "实时预览",
 				"ready": "{{name}} 已准备就绪",
 				"untitled": "你的工作区"
-			}
+			},
+			"createWorkspace": "Create workspace",
+			"createWorkspaceSubtitle": "Workspaces hold your projects and the people you work with.",
+			"createWorkspaceTitle": "Create a workspace",
+			"creating": "Creating…",
+			"descriptionOptional": "Description (optional)",
+			"redirectingToWorkspace": "Taking you to {{name}}…",
+			"workspaceCreatedTitle": "Workspace created",
+			"workspacePageTitle": "Create workspace",
+			"descriptionPlaceholder": "What does your team work on?"
 		},
 		"profileSetup": {
 			"pageTitle": "完善资料",
@@ -1204,7 +1214,9 @@
 			"validation": {
 				"nameRequired": "角色名称不能为空",
 				"nameExists": "已存在同名角色",
-				"permissionRequired": "至少需要选择一项权限"
+				"permissionRequired": "至少需要选择一项权限",
+				"noCommas": "Role name may not contain commas",
+				"nameTooLong": "Role name must be 64 characters or fewer"
 			},
 			"toast": {
 				"created": "角色已创建",
@@ -1749,7 +1761,9 @@
 			"validation": {
 				"botTokenInvalid": "请输入有效的 Telegram Bot 令牌",
 				"chatIdRequired": "聊天 ID 不能为空",
-				"threadIdInvalid": "请输入有效的话题 ID"
+				"threadIdInvalid": "请输入有效的话题 ID",
+				"botTokenRequiredForServer": "Enter the bot token again to use a different server",
+				"serverUrlInvalid": "Enter a valid server URL, for example https://tg.example.com"
 			},
 			"toast": {
 				"saved": "Telegram 集成保存成功",
@@ -1764,6 +1778,9 @@
 			"botTokenPlaceholder": "123456789:AAExampleBotToken",
 			"botTokenHint": "使用 BotFather 创建机器人，然后粘贴其令牌。",
 			"botTokenHintConfigured": "当前令牌：{{token}}",
+			"serverUrlHint": "Optional. Set this if you run your own Bot API server. Leave empty to use api.telegram.org.",
+			"serverUrlLabel": "Bot API server URL",
+			"serverUrlPlaceholder": "https://api.telegram.org",
 			"chatIdLabel": "聊天 ID",
 			"chatIdPlaceholder": "-1001234567890 或 @team_updates",
 			"threadIdLabel": "话题 ID",
@@ -3326,6 +3343,20 @@
 		"movedFromOtherProject": "将任务从其它项目移动到「{{to}}」"
 	},
 	"tasks": {
+		"dateFilter": {
+			"startDate": "开始日期",
+			"noDate": "无日期",
+			"condition": "日期条件",
+			"exact": "指定日期",
+			"range": "日期范围",
+			"before": "早于",
+			"after": "晚于",
+			"apply": "应用日期筛选",
+			"exactValue": "在 {{date}}",
+			"beforeValue": "早于 {{date}}",
+			"afterValue": "晚于 {{date}}",
+			"rangeValue": "{{date}} – {{end}}"
+		},
 		"title": "任务",
 		"status": {
 			"label": "状态",
@@ -3867,7 +3898,10 @@
 		"filterBar": {
 			"label": "已应用的筛选",
 			"removeFilter": "移除“{{name}}”筛选",
-			"noMatches": "没有任务符合你的搜索或筛选条件。"
+			"noMatches": "没有任务符合你的搜索或筛选条件。",
+			"customFieldsLoading": "正在加载自定义字段值。结果未应用自定义字段筛选。",
+			"customFieldsRefreshError": "无法刷新自定义字段值。结果可能已过期。",
+			"customFieldsUnavailable": "无法加载自定义字段值。结果未应用自定义字段筛选。"
 		},
 		"filterMenu": {
 			"addFilter": "添加筛选…",
@@ -3950,6 +3984,21 @@
 			"updateError": "Failed to update reminders",
 			"updateSuccess": "Reminders updated successfully",
 			"weeksBefore_other": "{{count}} weeks before"
+		},
+		"timeTracking": {
+			"empty": "No time logged yet.",
+			"loadError": "Failed to load time entries.",
+			"retry": "Retry",
+			"running": "Running",
+			"start": "Start timer",
+			"startError": "Failed to start the timer.",
+			"stop": "Stop timer",
+			"stopError": "Failed to stop the timer.",
+			"title": "Time tracking",
+			"unknownUser": "Unknown",
+			"durationSeconds": "{{seconds, number}}秒",
+			"durationMinutes": "{{minutes, number}}分",
+			"durationHoursMinutes": "{{hours, number}}小时 {{minutes, number}}分"
 		}
 	},
 	"invitations": {

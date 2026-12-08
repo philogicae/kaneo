@@ -1,8 +1,9 @@
+import type { TFunction } from "i18next";
 import type { WorkspaceActivity } from "@/fetchers/activity/get-workspace-activities";
 import { formatDateMedium } from "@/lib/format";
 import { getPriorityLabel, getStatusDisplayLabel } from "@/lib/i18n/domain";
 
-type Translate = (key: string, options?: Record<string, unknown>) => string;
+type Translate = TFunction;
 
 function eventDataOf(activity: WorkspaceActivity) {
   const { eventData } = activity;

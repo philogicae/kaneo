@@ -1,3 +1,4 @@
+import type { TFunction } from "i18next";
 import { Clock, Repeat, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -52,7 +53,7 @@ const UNIT_KEY_BY_FREQUENCY: Record<RecurrenceRule["frequency"], string> = {
 
 export function formatRecurrenceSummary(
   rule: RecurrenceRule,
-  t: (key: string, options?: Record<string, unknown>) => string,
+  t: TFunction,
   locale = "en-US",
 ): string {
   const summary = t("tasks:recurrence.summary", {

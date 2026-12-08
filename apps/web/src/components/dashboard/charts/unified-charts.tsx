@@ -1,3 +1,4 @@
+import type { TFunction } from "i18next";
 import { useQueries } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -111,10 +112,7 @@ function MiniStat({ label, value }: { label: string; value: string }) {
   );
 }
 
-function rangeLabel(
-  range: ChartRange,
-  t: (key: string, options?: Record<string, unknown>) => string,
-): string {
+function rangeLabel(range: ChartRange, t: TFunction): string {
   if (range === "1w") return t("unified:charts.rangeWeek");
   if (range === "all") return t("unified:charts.rangeAll");
   return t("unified:charts.range", { count: Number.parseInt(range, 10) });

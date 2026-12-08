@@ -14,6 +14,7 @@ type ColumnData = {
 
 export const boardCollisionDetection: CollisionDetection = (args) => {
   const {
+    active,
     pointerCoordinates: pointer,
     droppableContainers,
     droppableRects,
@@ -41,6 +42,10 @@ export const boardCollisionDetection: CollisionDetection = (args) => {
   const tasks =
     (column.data.current as ColumnData | undefined)?.column?.tasks ?? [];
   for (const task of tasks) {
+    // The dragged card is removed from the source and re-inserted by the live
+    // preview. If it stayed a collision candidate, the over target alternated
+    // between that card and its column on every measurement.
+    if (active && task.id === active.id) continue;
     const rect = droppableRects.get(task.id);
     if (!rect || rect.bottom < columnRect.top || rect.top > columnRect.bottom)
       continue;
