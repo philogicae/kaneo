@@ -5,7 +5,6 @@ import {
   isJsonContentType,
   isLegacyRequest,
 } from "@modelcontextprotocol/server";
-import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
 import { auth } from "../auth";
 import { apiRouter, createRoute, jsonResponse } from "../openapi";
@@ -18,6 +17,10 @@ import {
 } from "./controllers/oauth-consent";
 import { createModernMcpHandler } from "./modern";
 import { exchangeCode } from "./oauth";
+import {
+  authorizationServerMetadata,
+  protectedResourceMetadata,
+} from "./well-known";
 import {
   MCP_BODY_BYTES,
   MCP_MAX_TOOL_INPUT_ELEMENTS,
@@ -450,30 +453,16 @@ mcp.post("/mcp/token", async (c) => {
   });
 });
 
-// One source for the discovery documents: the router mounts them under /api
-// and `mcpWellKnownRoutes` mounts the same payloads at the server root.
-function protectedResourceMetadata(baseUrl: string) {
-  return {
-    resource: `${baseUrl}/api/mcp`,
-    authorization_servers: [`${baseUrl}/api`],
-  };
-}
-
-function authorizationServerMetadata(baseUrl: string) {
-  return {
-    issuer: `${baseUrl}/api`,
-    authorization_endpoint: `${baseUrl}/api/mcp/authorize`,
-    token_endpoint: `${baseUrl}/api/mcp/token`,
-    registration_endpoint: `${baseUrl}/api/mcp/register`,
-    response_types_supported: ["code"],
-    grant_types_supported: ["authorization_code"],
-    code_challenge_methods_supported: ["S256"],
-    token_endpoint_auth_methods_supported: ["none"],
-  };
-}
+mcp.get("/.well-known/oauth-protected-resource", (c) =>
+  c.json(protectedResourceMetadata(publicApiUrl)),
+);
 
 mcp.get("/.well-known/oauth-protected-resource/api/mcp", (c) =>
   c.json(protectedResourceMetadata(publicApiUrl)),
+);
+
+mcp.get("/.well-known/oauth-authorization-server", (c) =>
+  c.json(authorizationServerMetadata(publicApiUrl)),
 );
 
 mcp.get("/.well-known/oauth-authorization-server/api", (c) =>
@@ -482,16 +471,4 @@ mcp.get("/.well-known/oauth-authorization-server/api", (c) =>
 
 export default mcp;
 
-export function mcpWellKnownRoutes(baseUrl: string) {
-  const wellKnown = new Hono();
-
-  wellKnown.get("/.well-known/oauth-protected-resource/api/mcp", (c) =>
-    c.json(protectedResourceMetadata(baseUrl)),
-  );
-
-  wellKnown.get("/.well-known/oauth-authorization-server/api", (c) =>
-    c.json(authorizationServerMetadata(baseUrl)),
-  );
-
-  return wellKnown;
-}
+export { mcpWellKnownRoutes } from "./well-known";

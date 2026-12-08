@@ -1,3 +1,9 @@
+## [1.8.1] - 2026-12-08
+
+### 🩹 Fixes
+
+- Serve the MCP OAuth discovery documents at the origin (`/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server`), and proxy those paths from nginx, so MCP clients that do not insert the resource path into the well-known URL can complete OAuth discovery.
+
 ## [1.8.0] - 2026-12-08
 
 ### 🚀 Features
